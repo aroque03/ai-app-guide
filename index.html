@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI build cost and ownership</title>
+<meta name="claude:search" content="A plain-language beginner guide to building an app with Claude, ChatGPT or Gemini. Learn what a token is, estimate a monthly cost, pick a plan, and see who owns the app and how to avoid legal trouble. White, black and vermilion report style with a saved launch checklist. Also: AI cost calculator, AI plan comparison for newcomers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f6efec);--mut:light-dark(#555,#b9aca6);--line:light-dark(#d8d8d8,#40332e);--soft:light-dark(#f4f4f4,#1f1714);--hot:#ff4a1c;--link:light-dark(#b52a06,#ff8a68)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(32px,4.4vw,44px)}h3{font-size:18px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--link)}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.band+.band{border-top:1px solid var(--line)}
+.lead{font-size:17px;margin:14px 0 26px}.note{font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-size:14px;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:top}
+input,button,a,summary{outline-offset:3px}:focus-visible{outline:3px solid var(--hot)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-size:14px}.stack td:first-child{padding-inline-start:0;font-size:17px}.stack td:first-child::before{display:none}}
+</style></head><body>
+
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:22px;padding:0 max(5vw,16px);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:12px 0;font-size:15px;min-height:44px}nav a:hover{text-decoration:underline}
+body{font-size:17px}.big{font-size:32px;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 44px}.cols p{margin:0}
+.top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px clamp(28px,5vw,72px);align-items:center}
+.tok{background:var(--hot);color:#111;padding:clamp(24px,4vw,44px)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.2}.chips span{background:#fff;color:#111;padding:7px 10px}.tok p:last-child{margin:0}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Sections"><div class="scroll"><a href="#start">Start here</a><a href="#cost">Cost</a><a href="#tokens">Spend less</a><a href="#plans">Pick a plan</a><a href="#own">Who owns it</a><a href="#risk">Stay safe</a><a href="#check">Checklist</a><a href="#sources">Sources</a></div></nav>
+
+<section class="band" id="start"><div class="in top">
+<div><h1>How to build an app with AI without overspending or losing your rights</h1>
+<p class="lead">A beginner's guide to Claude, ChatGPT and Gemini.</p>
+<p><b>Is it yours?</b> Yes. All three companies let you keep and sell what you make.</p>
+<p><b>What will it cost?</b> You can start for about $20 a month.</p>
+<p><b>Is it legally safe?</b> Mostly, if you follow a few simple steps. No AI tool can promise zero risk.</p></div>
+<div class="tok"><p class="big">What is a token?</p><div class="chips" role="img" aria-label="The sentence Build me a booking app, split into six pieces"><span>Build</span><span>me</span><span>a</span><span>book</span><span>ing</span><span>app</span></div>
+<p>AI reads and writes in small pieces of text called tokens. One is about three quarters of a word.</p><p>You pay for what the AI reads <b>and</b> what it writes. Fewer tokens means a smaller bill.</p></div>
+</div></section>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(28px,5vw,72px)}
+.v{margin-bottom:22px}.v h3{margin-bottom:6px}
+.bar{height:22px;background:var(--line);margin-bottom:3px;transition:width .2s}.bar.o{height:48px;background:var(--hot)}
+.row{display:flex;align-items:center;gap:12px}.row>div:first-child{flex:1}.row b{flex:none;width:92px;font-size:15px;font-variant-numeric:tabular-nums}.row b.big{font-size:30px;margin:0}
+fieldset{border:0;padding:0;margin:0 0 24px}legend{font-weight:600;padding:0;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;padding:10px 16px;border:1.5px solid var(--ink);min-height:44px;font-size:16px}.seg input:checked+span{background:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:3px solid var(--hot);outline-offset:3px}
+.ck{display:flex;gap:14px;align-items:flex-start;padding:11px 0;cursor:pointer}.ck input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--hot)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="cost" style="background:var(--soft)"><div class="in"><h2>What could it cost?</h2>
+<p class="lead">There are two ways to pay. A <b>monthly plan</b> is a fixed price with a usage limit, like a phone plan. <b>Pay-as-you-go</b> charges for every token, like an electricity bill. This estimate is for pay-as-you-go.</p>
+<div class="hero"><form id="f">
+<fieldset><legend>How much will you use it?</legend><div class="seg">
+<label><input type="radio" name="use" id="u-lo" value="300"><span>A little</span></label><label><input type="radio" name="use" id="u-mid" value="3000" checked><span>Most days</span></label><label><input type="radio" name="use" id="u-hi" value="10000"><span>All day</span></label></div></fieldset>
+<fieldset><legend>Which kind of AI?</legend><div class="seg">
+<label><input type="radio" name="tier" id="t-low" value="low"><span>Basic</span></label><label><input type="radio" name="tier" id="t-mid" value="mid" checked><span>All-rounder</span></label><label><input type="radio" name="tier" id="t-top" value="top"><span>Most powerful</span></label></div></fieldset>
+<fieldset><legend>Which money-saving habits will you use?</legend>
+<label class="ck"><input type="checkbox" id="s-less" checked><span>Share only the files it needs</span></label>
+<label class="ck"><input type="checkbox" id="s-easy" checked><span>Give easy jobs to the basic AI</span></label>
+<label class="ck"><input type="checkbox" id="s-mem" checked><span>Let it reuse what it already read</span></label></fieldset></form>
+<div><h3>Estimated cost a month</h3><p class="note">Grey: without the habits. Orange: with the habits you ticked.</p><div id="bars" aria-live="polite"></div>
+<p class="note" id="as"></p></div></div></div></section>
+
+<section class="band" id="tokens"><div class="in"><h2>Six easy ways to spend less</h2>
+<p class="lead">Most of these also help a monthly plan last longer.</p>
+<div class="cols">
+<div><h3>Start a new chat for each task</h3><p>The AI rereads the whole chat every time you send a message. Long chats cost more.</p></div>
+<div><h3>Share only what it needs</h3><p>Point to the one or two files that matter, not your whole project.</p></div>
+<div><h3>Ask for a plan first</h3><p>Check the plan before it writes any code. Fixing a plan is much cheaper than rebuilding an app.</p></div>
+<div><h3>Use a basic AI for easy jobs</h3><p>Basic versions can cost up to 80 times less than the most powerful ones. Save those for hard problems.</p></div>
+<div><h3>Let it reuse what it read</h3><p>Rereading the same text can cost at least 90% less. This is called caching. Keep your standing instructions the same and put your new question last.</p></div>
+<div><h3>Set a spending limit</h3><p>On pay-as-you-go, set a monthly limit before you start. If a job isn't urgent, ask for "batch" pricing. It's half price.</p></div></div>
+<details><summary>See the exact prices for each AI</summary><p class="note">US dollars for one million tokens, which is roughly 750,000 words. "Reused" means text the AI has already read.</p>
+<div class="scroll"><table style="min-width:500px"><thead><tr><th>AI</th><th>It reads</th><th>Reused</th><th>It writes</th><th>Best for</th></tr></thead><tbody id="px"></tbody></table></div>
+<p class="note" style="margin-top:14px">Gemini 3.8 Flash doubles in price on 1 January 2027. Very long requests cost more on Claude Haiku (over 100,000 tokens) and on OpenAI (over 272,000 tokens). Saving text for reuse can add a small charge.</p></details></div></section>
+
+<style>details{margin-top:30px;border-top:1px solid var(--line)}details+details{margin-top:0}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.two>div{padding:clamp(22px,3vw,36px)}.two .a{background:var(--hot);color:#111}.two .b{background:var(--ink);color:var(--bg)}.two+.cols{margin-top:34px}</style>
+<section class="band" id="plans" style="background:var(--soft)"><div class="in"><h2>Which plan do you need?</h2>
+<p class="lead">Start small and move up when you're getting ready to launch. All three companies work at every stage.</p>
+<div class="cols">
+<div><p class="big">I'm trying out an idea</p><h3>About $20 a month</h3><p>Claude Pro, ChatGPT Plus or Google AI Pro. Go to settings and turn off "use my data for training" first.</p></div>
+<div><p class="big">I'm building every day</p><h3>From $100 a month</h3><p>Claude Max, ChatGPT Pro or Google AI Ultra. You get much more use for a fixed price.</p></div>
+<div><p class="big">I'm about to launch</p><h3>About $25 a person a month</h3><p>Move to a business plan, such as Claude Team (two people minimum) or Gemini Code Assist. Your work isn't used for training by default, and the company offers some legal help. With ChatGPT Business, ask OpenAI what legal help is included.</p></div></div>
+<p style="margin-top:30px"><b>Will your finished app use AI itself?</b> For example, will it chat with your customers? Then that part needs pay-as-you-go access, which developers call an API.</p>
+<div id="pl"></div>
+<p class="note" style="margin-top:14px">"Legal help" means the company agrees to defend you if someone claims the AI copied their work. It has limits. * We didn't recheck this in Google's current terms, so confirm it first.</p></div></section>
+
+<section class="band" id="own"><div class="in"><h2>Who owns the app you make?</h2>
+<p class="lead">You do. But there's a catch about stopping others from copying it.</p>
+<div class="two"><div class="a"><p class="big">The AI company won't take it</p><p>Claude and ChatGPT's makers hand you any rights they have. Google says it won't claim ownership. You can use it, sell it or build a business on it, if you follow their rules.</p></div>
+<div class="b"><p class="big">The law may not protect all of it</p><p>In the US, copyright only covers work made by people. If AI wrote the code by itself, you may not be able to stop someone from copying it.</p></div></div>
+<div class="cols">
+<div><h3>Make it your own</h3><p>Design it, make the big choices, and rewrite parts yourself. The parts you create can be protected.</p></div>
+<div><h3>Keep proof</h3><p>Save your notes, sketches and older versions. They show what you did.</p></div>
+<div><h3>Protect the rest</h3><p>Keep your code private, and register your app's name and logo as trademarks.</p></div>
+<div><h3>Check with your job or school</h3><p>They may have a claim if you used their time, accounts or computers.</p></div>
+<div><h3>Get it in writing</h3><p>If friends or freelancers help, have them sign their rights over to you.</p></div></div></div></section>
+
+<section class="band" id="risk" style="background:var(--soft)"><div class="in"><h2>How to stay out of legal trouble</h2><p class="lead">A normal app, such as a game, a shop or a booking tool, is fine to build with all three. Watch out for these six things.</p>
+<div class="cols">
+<div><h3>Don't build a rival AI</h3><p>All three limit using their AI to build something that competes with them. If your idea is a chatbot or a coding helper, get legal advice first. Claude's rule covers any competing product, not only AI models.</p></div>
+<div><h3>Check for copied code</h3><p>AI can sometimes repeat code that belongs to someone else. Run a license checker, a tool that spots this, before you launch.</p></div>
+<div><h3>Keep secrets out of the chat</h3><p>Never paste passwords or customer details. On Google's free developer access, real people may read what you type.</p></div>
+<div><h3>Know who is responsible</h3><p>You are. AI makes mistakes, so test your app and have someone check its security. On personal Claude plans, you may also have to cover Anthropic's costs if your product leads to a claim.</p></div>
+<div><h3>Know who your users are</h3><p>Google's developer access can't be used in apps for under-18s. For users in Europe or the UK, you must use its paid version. Privacy laws also apply to you.</p></div>
+<div><h3>Don't rely only on their legal help</h3><p>It often doesn't apply if you changed the code or mixed it with other software, which most apps do. Consider business insurance.</p></div></div></div></section>
+
+<style>#list{columns:2 380px;column-gap:48px}#list label{break-inside:avoid;border-bottom:1px solid var(--line)}button{font:600 16px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:10px 18px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}</style>
+<section class="band" id="check"><div class="in"><h2>Before you launch</h2><p class="lead"><b id="cnt">0 of 12 done.</b> Your ticks are saved in this browser only.</p><div id="list"></div><p style="margin-top:20px"><button type="button" id="clr">Clear ticks</button></p></div></section>
+
+<section class="band" id="sources" style="background:var(--soft)"><div class="in"><h2>Where this comes from</h2>
+<p class="lead">Checked 22 December 2026. This is general information for people in the United States, not legal or financial advice. Talk to a lawyer before you launch.</p>
+<div class="cols" style="margin-top:0">
+<div><h3>Claude</h3><p><a href="https://platform.claude.com/docs/en/about-claude/pricing">Pay-as-you-go prices</a><br><a href="https://claude.com/pricing">Plans</a><br><a href="https://www.anthropic.com/legal/consumer-terms">Rules for personal plans</a><br><a href="https://www.anthropic.com/legal/commercial-terms">Rules for business plans</a><br><a href="https://munderdiffl.in/blog/claude-opus-5-6-pricing/">Opus and Sonnet 5.6 prices (another website)</a></p></div>
+<div><h3>ChatGPT / OpenAI</h3><p><a href="https://developers.openai.com/api/docs/pricing">Pay-as-you-go prices</a><br><a href="https://chatgpt.com/pricing">Plans</a><br><a href="https://openai.com/policies/terms-of-use/">Rules for personal plans</a><br><a href="https://openai.com/policies/services-agreement/">Rules for business plans</a><br><a href="https://openai.com/policies/service-terms/">Extra rules, including legal help</a><br><a href="https://felloai.com/chatgpt-pricing/">Plan prices (another website)</a></p></div>
+<div><h3>Gemini / Google</h3><p><a href="https://aistudio.google.com/docs/pricing">Pay-as-you-go prices</a><br><a href="https://ai.google.dev/gemini-api/terms">Developer rules</a><br><a href="https://docs.cloud.google.com/gemini/docs/codeassist/faqs">Code Assist FAQ</a><br><a href="https://workspace.google.com/terms/service-terms/">Business rules</a><br><a href="https://cloud.google.com/terms/generative-ai-indemnified-services">Products with legal help</a><br><a href="https://whichaiplan.dev/tools/google/">Plan prices (another website)</a></p></div>
+<div><h3>US copyright</h3><p><a href="https://www.nortonrosefulbright.com/en/insights/publications/2026/03/ai-in-litigation-series-an-update-on-ai-copyright-cases-in-2026">Law firm summary of the court case</a><br><a href="https://www.bakerdonelson.com/supreme-court-denies-certiorari-in-thaler-v-perlmutter-ai-cannot-be-an-author-under-the-copyright-act">Second law firm summary</a><br><a href="https://www.recordinglaw.com/us-laws/ai-copyright-laws/ai-generated-code-copyright-infringement/">AI-generated code guide</a></p></div></div>
+<h3 style="margin-top:34px">What we couldn't confirm</h3>
+<p>Prices for ChatGPT and Google plans, and for Claude Opus 5.6 and Sonnet 5.6, come from other websites, not the companies' own pages. OpenAI doesn't clearly say whether ChatGPT Business includes legal help for what the AI writes. Google's developer terms don't mention legal help. We didn't recheck Google's personal-plan terms. Prices change often, so check before you buy.</p>
+<p class="note">Researched and written by Claude, which is made by Anthropic, one of the companies compared here. Not affiliated with or endorsed by OpenAI or Google.</p></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const P=[['Claude Fable 5.2',8,.2,40,'Hardest problems'],['Claude Opus 5.6',4,.2,20,'Hard problems'],['Claude Sonnet 5.6',2,.1,10,'Everyday building'],['Claude Haiku 5.5',.1,.01,.5,'Easy jobs'],
+['GPT-6.3 Astra',8,.4,40,'Hardest problems'],['GPT-6.2 Sol',2,.1,10,'Everyday building'],['GPT-6.1 Terra',1,.05,5,'Simpler building'],['GPT-6 Luna',.1,.01,.5,'Easy jobs'],
+['Gemini 4 Carbon',4,.2,20,'Hardest problems'],['Gemini 4 Neon',3,.15,15,'Hard problems'],['Gemini 4 Hydrogen',1.5,.075,7.5,'Everyday building'],['Gemini 3.8 Flash',.75,.075,3.75,'Simpler building'],['Gemini 3.5 Flash-Lite',.3,.03,2.5,'Easy jobs']];
+const d=x=>'$'+(x%1?String(x).replace(/^(\d+\.\d)$/,'$10'):x);
+$('px').innerHTML=P.map((p,k)=>`<tr${k==4||k==8?' style="border-top:2px solid var(--ink)"':''}><td><b>${p[0]}</b></td><td>${d(p[1])}</td><td>${d(p[2])}</td><td>${d(p[3])}</td><td>${p[4]}</td></tr>`).join('');
+
+// last number: extra charge for saving text to reuse
+const V=[['Claude',{top:0,mid:2,low:3},1.25],['ChatGPT',{top:4,mid:5,low:7},1.25],['Gemini',{top:8,mid:10,low:12},1]];
+const NEW=3000,OUT=2000;
+const one=(m,w,ctx,hit)=>{const [,i,c,o]=P[m];return((hit?ctx*(hit*c+(1-hit)*i*w):ctx*i)+NEW*i+OUT*o)/1e6};
+const usd=x=>'$'+(x>0&&x<1?x.toFixed(2):Math.round(x).toLocaleString('en-US'));
+const calc=()=>{const q=n=>document.querySelector(`[name=${n}]:checked`).value,n=+q('use'),t=q('tier'),ctx=$('s-less').checked?30000:60000,r=$('s-easy').checked?.4:0,hit=$('s-mem').checked?.85:0;
+ const R=V.map(([v,m,w])=>({v,base:n*one(m[t],w,60000,0),opt:n*((1-r)*one(m[t],w,ctx,hit)+r*one(m.low,w,ctx,hit)),name:P[m[t]][0]}));
+ const max=Math.max(...R.map(x=>x.base));
+ $('bars').innerHTML=R.map(x=>`<div class="v"><h3>${x.v}</h3><div class="row"><div><div class="bar" style="width:${x.base/max*100}%"></div></div><b>${usd(x.base)}</b></div><div class="row"><div><div class="bar o" style="width:${x.opt/max*100}%"></div></div><b class="big">${usd(x.opt)}</b></div></div>`).join('');
+ $('as').textContent=`A rough example, not a quote. It assumes the AI takes ${n.toLocaleString('en-US')} steps a month (one request from you can take many steps), using ${R.map(x=>x.name).join(', ')}. The habits assume half as much shared text, 4 in 10 steps on the basic AI, and 85% of shared text reused. Prices are before tax.`};
+$('f').addEventListener('input',calc);$('f').addEventListener('submit',e=>e.preventDefault());calc();
+
+const Y='Yes, unless you turn it off',N='No',G='Yes, depending on settings*';
+const L={Claude:[['Free','$0',Y,N,'Trying it out. No coding tool'],['Pro','$20',Y,N,'Testing an idea'],['Max','$100',Y,N,'Building every day'],['Ultra','$200',Y,N,'Building all day'],['Team','$25 a person, or $125 for more use','No, by default','Yes','Small teams, from 2 people'],['Enterprise','$20 a person, plus usage','No, by default','Yes','Companies with 20 or more people'],['Pay-as-you-go (API)','Based on use',N,'Yes','Putting AI inside your app']],
+ChatGPT:[['Free','$0',Y,N,'Trying it out'],['Go','$8',Y,N,'Light use. May show ads'],['Plus','$20',Y,N,'Testing an idea'],['Pro','$100, $200 or $500',Y,N,'Building every day'],['Business','$25 a person, or $125 for more use','No, unless you agree','Unclear. Ask OpenAI','Small teams'],['Enterprise','Ask for a price','No, unless you agree','Yes','Large companies'],['Pay-as-you-go (API)','Based on use','No, unless you agree','Yes, except test features','Putting AI inside your app']],
+Gemini:[['Free','$0',G,'None found*','Trying it out'],['Google AI Plus','$4.99',G,'None found*','Light use'],['Google AI Pro','$19.99',G,'None found*','Testing an idea'],['Google AI Ultra','$99.99 or $199.99',G,'None found*','Building every day'],['Code Assist Standard','$22.80 a person','No*','Yes, if you don\'t change the code','Teams writing code'],['Code Assist Enterprise','$54 a person','No*','Yes, if you don\'t change the code','Large companies'],['Developer access (API), free','$0','Yes, and people may read it',N,'Tests with nothing private'],['Developer access (API), paid','Based on use',N,'Not mentioned','Putting AI inside your app'],['Google Cloud','Based on use','No*','Yes, for listed AI versions','Launching a business app']]};
+$('pl').innerHTML=Object.entries(L).map(([v,r])=>`<details><summary>See all ${v} plans</summary><table class="stack"><thead><tr><th>Plan</th><th>Price a month</th><th>Learns from your work?</th><th>Legal help?</th><th>Good for</th></tr></thead><tbody>${r.map(x=>`<tr>${x.map((c,i)=>`<td>${i?c:`<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`).join('');
+for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+
+const C=['I turned off "use my data for training"','I moved to a business or pay-as-you-go plan','I read the rules for my plan','My app doesn\'t compete with the AI company','I checked my job\'s or school\'s rules','Everyone who helped signed their rights over to me','I saved proof of the work I did myself','I checked for copied code','I never pasted passwords or customer details','A person tested the app and checked its security','I published a privacy policy and terms of use','I checked that my app\'s name is free, and I talked to a lawyer'];
+let done={};try{done=JSON.parse(localStorage.getItem('launch-check'))||{}}catch{}
+const count=()=>{$('cnt').textContent=`${C.filter((_,i)=>done[i]).length} of ${C.length} done.`;try{localStorage.setItem('launch-check',JSON.stringify(done))}catch{}};
+const list=()=>{$('list').innerHTML=C.map((c,i)=>`<label class="ck"><input type="checkbox" id="ck${i}" ${done[i]?'checked':''}><span>${c}</span></label>`).join('');count()};
+$('list').addEventListener('change',e=>{done[e.target.id.slice(2)]=e.target.checked;count()});
+$('clr').addEventListener('click',()=>{done={};list()});list();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={};document.querySelectorAll('#f input').forEach(e=>was[e.id]=v(e));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was).map(i=>[i,v($(i))])}))},true);h?.ready(d=>{d._?.forEach(([i,b])=>{const e=$(i);if(!e||v(e)===b)return;if(b===!!b){if(b||e.type=="checkbox")e.click()}else{e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+</body></html>
